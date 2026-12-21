@@ -9,6 +9,7 @@ A layered, database-backed Python console application that manages the complete 
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
+- [Agile Sprint Plan (8-Day Breakdown)](#agile-sprint-plan-8-day-breakdown)
 - [Database Design (SQL Server)](#database-design-sql-server)
 - [MongoDB Activity Logging](#mongodb-activity-logging)
 - [Business Rules & Custom Exceptions](#business-rules--custom-exceptions)
@@ -76,6 +77,19 @@ Final_Capstone_AgriTech/
 └── tests/
     └── test_agritech.py               # 35 pytest unit tests
 ```
+
+---
+
+## Agile Sprint Plan (8-Day Breakdown)
+
+The project was delivered iteratively across **4 two-day sprints (8 days total)**, with continuous testing and validation at the end of every sprint.
+
+| Sprint | Days | Focus Area | Key Deliverables |
+| :--- | :--- | :--- | :--- |
+| **Sprint 1** | **Day 1–2** | Requirements, ER Design & Database Schema | • Analysed FR1–FR5, BR1–BR4, and R1–R3 requirements.<br>• Designed 3NF ER diagram (`sql/Agri_Tech.drawio`) covering all 9 entities.<br>• Built `AgriTech` SQL Server database, constraints, and `sql/SQLQuery1.sql`.<br>• Configured `config.ini`, `PropertyReader`, and `DBConnection`. |
+| **Sprint 2** | **Day 3–4** | Core Entities, Exceptions & Master/Cycle DAO | • Implemented 9 encapsulated entity classes in `src/entity/models.py` (`@property`).<br>• Created custom exception hierarchy in `src/exception/custom_exceptions.py`.<br>• Defined `IAgriTechService` ABC and built FR1–FR2 (`register_farmer`, `register_plot`, `register_crop`, `plan_crop_cycle`, `mark_cycle_sown`, `log_input_usage`).<br>• Enforced **BR1** (overlapping cycles) and **BR2** (14-day restricted pesticide window). |
+| **Sprint 3** | **Day 5–6** | Harvest, Sales Transaction, Profit & MongoDB Audit | • Built FR3–FR5 (`record_harvest`, `create_produce_lot`, `record_sale`, `analyse_cycle_profit`) using `decimal.Decimal`.<br>• Enforced **BR3** (harvest quantity limit) and **BR4** (reserve price) with atomic `commit`/`rollback` transaction.<br>• Created `dbo.vw_CycleFinancials` view and implemented Reports **R1–R3**.<br>• Integrated `MongoActivityLogger` (`agritech_logs.activity_log`) with `$group` aggregation. |
+| **Sprint 4** | **Day 7–8** | Console UI, 35 Unit Tests & Deployment | • Built crash-proof console menu (`src/main/main_module.py`, Options 0–14) with input parsers.<br>• Resolved SQL column/table mismatches (`farmer_name`, `phone_number`, `area_acers`, `dbo.Crop`).<br>• Authored and verified **35 `pytest` unit tests** (`tests/test_agritech.py`).<br>• Seeded sample data, wrote `README.md`, prepared presentation deck, and pushed to GitHub. |
 
 ---
 
