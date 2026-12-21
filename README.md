@@ -9,7 +9,7 @@ A layered, database-backed Python console application that manages the complete 
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
-- [Agile Sprint Plan (8-Day / 3-Sprint Breakdown)](#agile-sprint-plan-8-day--3-sprint-breakdown)
+- [Agile Sprint Plan (10-Day / 3-Sprint Breakdown)](#agile-sprint-plan-8-day--3-sprint-breakdown)
 - [Database Design (SQL Server)](#database-design-sql-server)
 - [MongoDB Activity Logging](#mongodb-activity-logging)
 - [Business Rules & Custom Exceptions](#business-rules--custom-exceptions)
@@ -80,7 +80,7 @@ Final_Capstone_AgriTech/
 
 ---
 
-## Agile Sprint Plan (8-Day / 3-Sprint Breakdown)
+## Agile Sprint Plan (10-Day / 3-Sprint Breakdown)
 
 The project was delivered iteratively across **3 sprints (8 days total)**, with continuous testing and validation at the end of every sprint.
 
